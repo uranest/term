@@ -1,6 +1,6 @@
-fn emit(fd i32, tag String, painted String, lane String, message String, detail String):
+fn emit(fd i32, painted String, lane String, message String, detail String):
     time String = stamp()
-    clock String = inkTime(fd, time)
+    clock String = inkDim(fd, time)
     laneText String = pad(lane, LANE)
     msgText String = clip(message, MSG)
     line String
@@ -12,10 +12,10 @@ fn emit(fd i32, tag String, painted String, lane String, message String, detail 
         laneInk String = inkLane(fd, laneText)
         line.append(&laneInk)
         line.join("  ")
-        msgInk String = inkMsg(fd, msgText)
+        msgInk String = inkDim(fd, msgText)
         line.append(&msgInk)
     else:
-        msgInk String = inkMsg(fd, message)
+        msgInk String = inkDim(fd, message)
         line.append(&msgInk)
     if detail.size > 0:
         line.join("  ")
@@ -25,39 +25,35 @@ fn emit(fd i32, tag String, painted String, lane String, message String, detail 
     writeFd(fd, line)
 
 fn ok(text String):
-    emit(1, "[ok]", inkOk(1, padTag("[ok]")), "", text, "")
+    emit(1, inkOk(1, pad("[ok]", TAG)), "", text, "")
 
 fn info(text String):
-    emit(1, "[info]", inkInfo(1, padTag("[info]")), "", text, "")
+    emit(1, inkInfo(1, pad("[info]", TAG)), "", text, "")
 
 fn warn(text String):
-    emit(2, "[warn]", inkWarn(2, padTag("[warn]")), "", text, "")
+    emit(2, inkWarn(2, pad("[warn]", TAG)), "", text, "")
 
 fn fail(text String):
-    emit(2, "[error]", inkError(2, padTag("[error]")), "", text, "")
+    emit(2, inkError(2, pad("[error]", TAG)), "", text, "")
 
 fn kv(key String, value String):
-    emit(1, "[info]", inkInfo(1, padTag("[info]")), key, value, "")
+    emit(1, inkInfo(1, pad("[info]", TAG)), key, value, "")
 
 fn hit(code i32, method String, path String, ms i64):
     fd i32 = 1
-    tag String = "[ok]"
-    painted String = inkOk(1, padTag("[ok]"))
+    painted String = inkOk(1, pad("[ok]", TAG))
     if code >= 500:
         fd = 2
-        tag = "[error]"
-        painted = inkError(2, padTag("[error]"))
+        painted = inkError(2, pad("[error]", TAG))
     else:
         if code >= 400:
             fd = 2
-            tag = "[warn]"
-            painted = inkWarn(2, padTag("[warn]"))
+            painted = inkWarn(2, pad("[warn]", TAG))
         else:
             if code >= 300:
-                tag = "[info]"
-                painted = inkInfo(1, padTag("[info]"))
+                painted = inkInfo(1, pad("[info]", TAG))
     status String = String::new(code)
     verb String = pad(method, 6)
     route String = clip(path, 28)
     took String = $"{ms}ms"
-    emit(fd, tag, painted, status, $"{verb} {route}", took)
+    emit(fd, painted, status, $"{verb} {route}", took)

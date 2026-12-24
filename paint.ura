@@ -1,25 +1,11 @@
-fn tty() bool:
-    return io::isTerm(1)
-
-fn colorOn(fd i32) bool:
-    return io::isTerm(fd)
-
-fn hideSeq() String:
-    text String = "[?25l"
-    return text
-
-fn showSeq() String:
-    text String = "[?25h"
-    return text
+hideSeq String = "[?25l"
+showSeq String = "[?25h"
 
 fn ink(fd i32, color i8[], text String) String:
-    return io::paint(colorOn(fd), color, text)
+    return io::paint(io::isTerm(fd), color, text)
 
 fn inkDim(fd i32, text String) String:
-    return io::paintDim(colorOn(fd), text)
-
-fn inkTime(fd i32, text String) String:
-    return inkDim(fd, text)
+    return io::paintDim(io::isTerm(fd), text)
 
 fn inkOk(fd i32, text String) String:
     return ink(fd, io::green, text)
@@ -36,14 +22,8 @@ fn inkError(fd i32, text String) String:
 fn inkLane(fd i32, text String) String:
     return ink(fd, io::white, text)
 
-fn inkMsg(fd i32, text String) String:
-    return inkDim(fd, text)
-
 fn inkMark(fd i32, text String) String:
     return ink(fd, io::mag, text)
-
-fn inkIce(fd i32, text String) String:
-    return ink(fd, io::cyan, text)
 
 fn writeFd(fd i32, text String):
     cstd::dprintf(fd, "%s", text.chars())
@@ -52,9 +32,9 @@ fn writeOut(text String):
     writeFd(1, text)
 
 fn hideCursor():
-    if tty():
-        writeOut(hideSeq())
+    if io::isTerm(1):
+        writeOut(hideSeq)
 
 fn showCursor():
-    if tty():
-        writeOut(showSeq())
+    if io::isTerm(1):
+        writeOut(showSeq)

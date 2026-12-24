@@ -42,7 +42,7 @@ fn main():
 
 This library stays in [uranest](https://github.com/uranest). These apps use it:
 
-No demo app in this tree uses it yet.
+- [http](https://github.com/uranest/http) — listen lines and request hits.
 
 ## Ura
 

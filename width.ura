@@ -1,12 +1,6 @@
 LANE i32 = 8
 MSG i32 = 36
-
-fn fill(ch char, n i32) String:
-    mark String
-    if n <= 0:
-        return mark
-    mark.push(ch)
-    return mark.repeat(n)
+TAG i32 = 7
 
 fn clip(text String, width i32) String:
     if width <= 0:
@@ -26,6 +20,3 @@ fn pad(text String, width i32) String:
     while out.size < width:
         out.push(' ')
     return out
-
-fn padTag(tag String) String:
-    return pad(tag, 7)
