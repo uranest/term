@@ -1,0 +1,8 @@
+fn tty() bool:
+    return io::isTerm(1)
+
+fn tone(color i8[], text String) String:
+    return io::paint(tty(), color, text)
+
+fn dim(text String) String:
+    return io::paintDim(tty(), text)

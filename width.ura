@@ -1,0 +1,27 @@
+WIDE i32 = 46
+
+fn fill(ch char, n i32) String:
+    mark String
+    if n <= 0:
+        return mark
+    mark.push(ch)
+    return mark.repeat(n)
+
+fn clip(text String, width i32) String:
+    if width <= 0:
+        empty String
+        return empty
+    if text.size <= width:
+        copied String = text
+        return copied
+    if width <= 3:
+        return text.substr(0, width)
+    cut String = text.substr(0, width - 3)
+    cut.join("...")
+    return cut
+
+fn pad(text String, width i32) String:
+    out String = clip(text, width)
+    while out.size < width:
+        out.push(' ')
+    return out

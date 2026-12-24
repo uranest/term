@@ -1,0 +1,37 @@
+fn edge() String:
+    return $"+{fill('-', WIDE - 2)}+"
+
+fn blank() String:
+    return $"|{fill(' ', WIDE - 2)}|"
+
+fn row(text String) String:
+    inner i32 = WIDE - 4
+    body String = pad(text, inner)
+    return $"| {body} |"
+
+fn write(line String):
+    io::out($"{line}\n")
+
+fn mark() Array<String>:
+    lines Array<String>
+    lines.push(" _   _ ____      _")
+    lines.push("| | | |  _ \\    / \\")
+    lines.push("| | | | |_) |  / _ \\")
+    lines.push("| |_| |  _ <  / ___ \\")
+    lines.push(" \\___/|_| \\_\\/_/   \\_\\")
+    return lines
+
+fn banner(title String, sub String):
+    write("")
+    write(tone(io::cyan, edge()))
+    write(tone(io::cyan, blank()))
+    lines Array<String> = mark()
+    for line in lines:
+        write(tone(io::cyan, row(line)))
+    write(tone(io::cyan, blank()))
+    write(row(title))
+    if sub.size > 0:
+        write(row(sub))
+    write(tone(io::cyan, blank()))
+    write(tone(io::cyan, edge()))
+    write("")

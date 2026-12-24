@@ -1,0 +1,37 @@
+fn stamp(kind String, color i8[], text String):
+    tag String = pad(kind, 4)
+    line String = $"  {tone(color, tag)}  {text}"
+    io::out($"{line}\n")
+
+fn ok(text String):
+    stamp("ok", io::green, text)
+
+fn info(text String):
+    stamp("info", io::cyan, text)
+
+fn warn(text String):
+    stamp("warn", io::yellow, text)
+
+fn fail(text String):
+    stamp("fail", io::red, text)
+
+fn kv(key String, value String):
+    left String = pad(key, 12)
+    io::out($"  {dim(left)}  {value}\n")
+
+fn hit(code i32, method String, path String, ms i64):
+    color i8[] = io::green
+    if code >= 500:
+        color = io::red
+    else:
+        if code >= 400:
+            color = io::yellow
+    status String = pad(String::new(code), 3)
+    verb String = pad(method, 7)
+    route String = pad(path, 36)
+    took String = $"{ms}ms"
+    line String = $"  {tone(color, status)}  {tone(io::white, verb)}  {route}  {dim(took)}"
+    if code >= 400:
+        cstd::dprintf(2, "%s\n", line.chars())
+        return
+    io::out($"{line}\n")

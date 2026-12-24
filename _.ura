@@ -1,0 +1,14 @@
+// uranest/term — stylish terminal banners and status lines.
+//
+//     use "@/term"
+//     term::banner("backend", "HTTP API")
+//     term::ok("listen  http://127.0.0.1:8080")
+
+use "@/core"
+use "@/cstd"
+
+mod term:
+    use "./width"
+    use "./paint"
+    use "./box"
+    use "./line"

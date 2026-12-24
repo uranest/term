@@ -1,0 +1,51 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/uranest/core/main/assets/logo.png" width="110" alt="Ura">
+</p>
+
+<h1 align="center">term</h1>
+
+<p align="center">
+  Stylish terminal banners and status lines for <a href="https://github.com/uranest/ura">ura</a>.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-0.0.1-2F74E8" alt="version 0.0.1">
+  <img src="https://img.shields.io/badge/deps-core%20cstd-555" alt="deps core cstd">
+</p>
+
+---
+
+Print a banner, then one line per event. Colour turns on when stdout is a terminal.
+
+```ura
+use "@/core"
+use "@/term"
+
+fn main():
+    term::banner("backend", "HTTP API")
+    term::ok("listen  http://127.0.0.1:8080")
+    term::kv("store", "127.0.0.1:5432")
+    term::info("watching .ura files")
+    term::hit(200, "GET", "/health", 0)
+```
+
+## API
+
+| Call | Result |
+|---|---|
+| `term::banner(title, sub)` | ASCII box with the URA mark |
+| `term::ok(text)` / `info` / `warn` / `fail` | tagged status line |
+| `term::kv(key, value)` | two-column line |
+| `term::hit(code, method, path, ms)` | HTTP request line |
+
+## Used by
+
+This library stays in [uranest](https://github.com/uranest). These apps use it:
+
+No demo app in this tree uses it yet.
+
+## Ura
+
+- Compiler: [uranest/ura](https://github.com/uranest/ura)
+- Site: [uranest.github.io/website](https://uranest.github.io/website)
+- Repos: [github.com/uranest](https://github.com/uranest)
