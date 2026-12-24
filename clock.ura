@@ -1,0 +1,30 @@
+fn digits(n i32, width i32) String:
+    text String = String::new(n)
+    while text.size < width:
+        next String
+        next.push('0')
+        next.append(&text)
+        text = next
+    return text
+
+fn stamp() String:
+    now i64 = 0
+    ms i32 = 0
+    date cstd::tm
+    ts cstd::timespec
+    @if os == "windows":
+        cstd::_timespec64_get(&ts, 1)
+        now = ts.tv_sec
+        ms = (ts.tv_nsec / 1000000) as i32
+        cstd::localtime_s(&date, &now)
+    @else:
+        cstd::clock_gettime(cstd::CLOCK_REALTIME, &ts)
+        now = ts.tv_sec
+        ms = (ts.tv_nsec / 1000000) as i32
+        cstd::localtime_r(&now, &date)
+    @end
+    hour String = digits(date.tm_hour, 2)
+    min String = digits(date.tm_min, 2)
+    sec String = digits(date.tm_sec, 2)
+    milli String = digits(ms, 3)
+    return $"{hour}:{min}:{sec}.{milli}"

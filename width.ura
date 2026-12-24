@@ -1,4 +1,5 @@
-WIDE i32 = 46
+LANE i32 = 8
+MSG i32 = 36
 
 fn fill(ch char, n i32) String:
     mark String
@@ -25,3 +26,6 @@ fn pad(text String, width i32) String:
     while out.size < width:
         out.push(' ')
     return out
+
+fn padTag(tag String) String:
+    return pad(tag, 7)

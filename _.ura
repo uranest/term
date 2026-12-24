@@ -1,4 +1,4 @@
-// uranest/term — stylish terminal banners and status lines.
+// uranest/term — terminal boot mark and timestamped status lines.
 //
 //     use "@/term"
 //     term::banner("backend", "HTTP API")
@@ -10,5 +10,6 @@ use "@/cstd"
 mod term:
     use "./width"
     use "./paint"
+    use "./clock"
     use "./box"
     use "./line"

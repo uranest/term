@@ -1,37 +1,65 @@
-fn edge() String:
-    return $"+{fill('-', WIDE - 2)}+"
+fn pause(ms i64):
+    time::sleep(ms)
 
-fn blank() String:
-    return $"|{fill(' ', WIDE - 2)}|"
+fn rule(width i32) String:
+    line String
+    i i32 = 0
+    while i < width:
+        line.join("─")
+        i += 1
+    return line
 
-fn row(text String) String:
-    inner i32 = WIDE - 4
-    body String = pad(text, inner)
-    return $"| {body} |"
+fn stillMark(title String, sub String):
+    writeOut("\n")
+    writeOut("     ")
+    writeOut(inkMark(1, "u r a"))
+    writeOut("\n     ")
+    writeOut(inkIce(1, rule(11)))
+    writeOut("\n     ")
+    writeOut(inkLane(1, title))
+    if sub.size > 0:
+        writeOut(inkMsg(1, "  ·  "))
+        writeOut(inkMsg(1, sub))
+    writeOut("\n\n")
 
-fn write(line String):
-    io::out($"{line}\n")
+fn drawGlyphs(text String):
+    i i32 = 0
+    while i < text.size:
+        piece String = text.substr(i, 1)
+        writeOut(inkMark(1, piece))
+        pause(36)
+        i += 1
 
-fn mark() Array<String>:
-    lines Array<String>
-    lines.push(" _   _ ____      _")
-    lines.push("| | | |  _ \\    / \\")
-    lines.push("| | | | |_) |  / _ \\")
-    lines.push("| |_| |  _ <  / ___ \\")
-    lines.push(" \\___/|_| \\_\\/_/   \\_\\")
-    return lines
+fn sweepRule(width i32):
+    i i32 = 1
+    while i <= width:
+        writeOut("\r     ")
+        writeOut(inkIce(1, rule(i)))
+        pause(16)
+        i += 1
+    writeOut("\n")
 
 fn banner(title String, sub String):
-    write("")
-    write(tone(io::cyan, edge()))
-    write(tone(io::cyan, blank()))
-    lines Array<String> = mark()
-    for line in lines:
-        write(tone(io::cyan, row(line)))
-    write(tone(io::cyan, blank()))
-    write(row(title))
+    if not tty():
+        stillMark(title, sub)
+        return
+    hideCursor()
+    writeOut("\n     ")
+    drawGlyphs("u r a")
+    writeOut("\n")
+    sweepRule(11)
+    writeOut("     ")
+    writeOut(inkDim(1, title))
+    pause(50)
+    writeOut("\r     ")
+    writeOut(inkLane(1, title))
     if sub.size > 0:
-        write(row(sub))
-    write(tone(io::cyan, blank()))
-    write(tone(io::cyan, edge()))
-    write("")
+        writeOut(inkMsg(1, "  ·  "))
+        writeOut(inkDim(1, sub))
+        pause(50)
+        writeOut("\r     ")
+        writeOut(inkLane(1, title))
+        writeOut(inkMsg(1, "  ·  "))
+        writeOut(inkMsg(1, sub))
+    writeOut("\n\n")
+    showCursor()

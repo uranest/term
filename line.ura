@@ -1,37 +1,63 @@
-fn stamp(kind String, color i8[], text String):
-    tag String = pad(kind, 4)
-    line String = $"  {tone(color, tag)}  {text}"
-    io::out($"{line}\n")
+fn emit(fd i32, tag String, painted String, lane String, message String, detail String):
+    time String = stamp()
+    clock String = inkTime(fd, time)
+    laneText String = pad(lane, LANE)
+    msgText String = clip(message, MSG)
+    line String
+    line.append(&clock)
+    line.join("  ")
+    line.append(&painted)
+    line.join("  ")
+    if lane.size > 0:
+        laneInk String = inkLane(fd, laneText)
+        line.append(&laneInk)
+        line.join("  ")
+        msgInk String = inkMsg(fd, msgText)
+        line.append(&msgInk)
+    else:
+        msgInk String = inkMsg(fd, message)
+        line.append(&msgInk)
+    if detail.size > 0:
+        line.join("  ")
+        detailInk String = inkDim(fd, detail)
+        line.append(&detailInk)
+    line.join("\n")
+    writeFd(fd, line)
 
 fn ok(text String):
-    stamp("ok", io::green, text)
+    emit(1, "[ok]", inkOk(1, padTag("[ok]")), "", text, "")
 
 fn info(text String):
-    stamp("info", io::cyan, text)
+    emit(1, "[info]", inkInfo(1, padTag("[info]")), "", text, "")
 
 fn warn(text String):
-    stamp("warn", io::yellow, text)
+    emit(2, "[warn]", inkWarn(2, padTag("[warn]")), "", text, "")
 
 fn fail(text String):
-    stamp("fail", io::red, text)
+    emit(2, "[error]", inkError(2, padTag("[error]")), "", text, "")
 
 fn kv(key String, value String):
-    left String = pad(key, 12)
-    io::out($"  {dim(left)}  {value}\n")
+    emit(1, "[info]", inkInfo(1, padTag("[info]")), key, value, "")
 
 fn hit(code i32, method String, path String, ms i64):
-    color i8[] = io::green
+    fd i32 = 1
+    tag String = "[ok]"
+    painted String = inkOk(1, padTag("[ok]"))
     if code >= 500:
-        color = io::red
+        fd = 2
+        tag = "[error]"
+        painted = inkError(2, padTag("[error]"))
     else:
         if code >= 400:
-            color = io::yellow
-    status String = pad(String::new(code), 3)
-    verb String = pad(method, 7)
-    route String = pad(path, 36)
+            fd = 2
+            tag = "[warn]"
+            painted = inkWarn(2, padTag("[warn]"))
+        else:
+            if code >= 300:
+                tag = "[info]"
+                painted = inkInfo(1, padTag("[info]"))
+    status String = String::new(code)
+    verb String = pad(method, 6)
+    route String = clip(path, 28)
     took String = $"{ms}ms"
-    line String = $"  {tone(color, status)}  {tone(io::white, verb)}  {route}  {dim(took)}"
-    if code >= 400:
-        cstd::dprintf(2, "%s\n", line.chars())
-        return
-    io::out($"{line}\n")
+    emit(fd, tag, painted, status, $"{verb} {route}", took)

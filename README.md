@@ -5,7 +5,7 @@
 <h1 align="center">term</h1>
 
 <p align="center">
-  Stylish terminal banners and status lines for <a href="https://github.com/uranest/ura">ura</a>.
+  Terminal boot mark and timestamped status lines for <a href="https://github.com/uranest/ura">ura</a>.
 </p>
 
 <p align="center">
@@ -15,7 +15,7 @@
 
 ---
 
-Print a banner, then one line per event. Colour turns on when stdout is a terminal.
+Draw a short boot mark, then one timestamped line per event. Colour comes from `@/core` `io` and turns on when the stream is a terminal. A TTY also plays the boot draw-in.
 
 ```ura
 use "@/core"
@@ -33,9 +33,9 @@ fn main():
 
 | Call | Result |
 |---|---|
-| `term::banner(title, sub)` | ASCII box with the URA mark |
-| `term::ok(text)` / `info` / `warn` / `fail` | tagged status line |
-| `term::kv(key, value)` | two-column line |
+| `term::banner(title, sub)` | compact `u r a` mark, then the title |
+| `term::ok(text)` / `info` / `warn` / `fail` | `[ok]` `[info]` `[warn]` `[error]` with a clock |
+| `term::kv(key, value)` | `[info]` line with a lane and a value |
 | `term::hit(code, method, path, ms)` | HTTP request line |
 
 ## Used by
